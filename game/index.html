@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10262b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2310262b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23f9c658' d='M18 3 6 18h9l-2 11 13-16h-9z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./instrument.css">
+  <title>Zircon Rift — Solar Rally Series</title>
+</head>
+<body>
+  <canvas id="world" aria-label="3D view of the rally circuit"></canvas>
+  <div class="frame" aria-hidden="true"></div>
+  <header class="brand"><span class="mark">ϟ</span><div><strong>ZIRCON RIFT</strong><small>SOLAR&nbsp; RALLY&nbsp; SERIES</small></div></header>
+  <div class="stamp"><span>SEASON 01</span><b id="track-title">SUNSPLIT BASIN</b></div>
+  <div class="switches"><button id="view" title="Change camera (C)">VIEW · C</button><button id="sound" title="Toggle sound (M)" aria-pressed="false">SOUND · ON</button><button id="pause" title="Pause (Esc)">Ⅱ</button></div>
+
+  <section id="telemetry" aria-label="Race telemetry">
+    <div class="race-card slab">
+      <div><span>POSITION</span><strong id="position">06<span>/06</span></strong></div>
+      <div><span>LAP</span><strong id="lap">01<span>/03</span></strong></div>
+    </div>
+    <div class="clock slab"><span>RACE TIME</span><b id="clock">0:00.00</b></div>
+    <div class="map slab" aria-label="Circuit minimap"><div><b id="map-name">SUNSPLIT BASIN</b><span id="map-id">R01</span></div><canvas id="map" width="440" height="238"></canvas><footer><span>◆ YOU</span><span>■ GRID</span></footer></div>
+    <section class="speed slab" aria-label="Speed and charge">
+      <div class="gear"><span id="traction">GRIP</span><span id="id-car">#07 · KESTREL</span></div>
+      <div class="dial"><strong id="speed">000</strong><span>KM/H</span></div>
+      <div class="revs" id="revs"></div>
+      <div class="flux"><b>ϟ FLUX</b><span class="meter"><i id="flux"></i></span><span id="flux-num">42%</span></div>
+    </section>
+    <div id="corner" class="corner" hidden></div>
+    <div id="signal" class="signal" aria-live="polite" hidden><div id="lamps"></div><strong id="signal-text"></strong><span id="signal-sub"></span></div>
+  </section>
+
+  <main id="garage" class="garage">
+    <div class="eyebrow"><i></i> CIRCUIT DIVISION <span>/</span> 01</div>
+    <h1>ZIRCON<br><em>RIFT<span>.</span></em></h1>
+    <p>Three laps. Six pilots. Brake to bank charge.<br>Spend it on the way out.</p>
+    <div class="setup"><div class="eyebrow">01 <span> / </span> CIRCUIT</div><div id="course-cards" class="choices"></div></div>
+    <div class="setup"><div class="eyebrow">02 <span> / </span> CHASSIS</div><div id="car-cards" class="choices"></div></div>
+    <button id="start" class="primary">ROLL TO GRID <span>ENTER&nbsp; ↵</span></button>
+  </main>
+
+  <section id="modal" class="modal slab" hidden aria-labelledby="modal-title">
+    <div class="eyebrow" id="modal-kicker">PIT WALL / RADIO</div>
+    <h2 id="modal-title">Race paused</h2>
+    <div id="classification"></div>
+    <div class="actions"><button id="again" class="primary">RESUME</button><button id="back">GARAGE</button></div>
+  </section>
+  <footer class="controls"><span><kbd>W</kbd><kbd>S</kbd> THROTTLE / BRAKE</span><span><kbd>A</kbd><kbd>D</kbd> STEER</span><span><kbd>SHIFT</kbd> DRIFT</span><span><kbd>SPACE</kbd> FLUX</span><span id="mouse-hint"><kbd>V</kbd> MOUSE OFF</span></footer>
+  <noscript>Zircon Rift requires JavaScript and WebGL.</noscript>
+  <script defer src="./vendor/three.min.js"></script>
+  <script defer src="./course.js"></script>
+  <script defer src="./race.js"></script>
+  <script defer src="./scenery.js"></script>
+  <script defer src="./chassis.js"></script>
+  <script defer src="./director.js"></script>
+  <script defer src="./radio.js"></script>
+  <script defer src="./instruments.js"></script>
+  <script defer src="./rally.js"></script>
+</body>
+</html>
