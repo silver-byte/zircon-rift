@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const { chromium } = await import('playwright-core');
 const root = fileURLToPath(new URL('..', import.meta.url));
 const base = pathToFileURL(resolve(root, 'game/index.html')).href;
 const capture = process.argv.includes('--capture');
